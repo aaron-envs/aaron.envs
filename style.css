@@ -1,0 +1,1023 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: url("0ce893a441d9313adbc66f58c459bdd6.jpg") center center / cover no-repeat fixed #143d73;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  padding-bottom: 44px;
+}
+
+/* ==========================================
+   PANTALLA DE CARGA ESTILO WINDOWS 7
+   ========================================== */
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 65% 35%, rgba(135, 215, 255, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 25% 20%, rgba(45, 130, 225, 0.45) 0%, transparent 55%),
+    linear-gradient(135deg, #0d4b8c 0%, #1668b8 48%, #0b396b 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+  user-select: none;
+}
+
+.boot-screen.boot-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 320px;
+  width: 100%;
+}
+
+.boot-avatar-frame {
+  width: 92px;
+  height: 92px;
+  padding: 4px;
+  border-radius: 6px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(160, 215, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.75) 100%
+  );
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.boot-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+.boot-user-title {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.boot-spinner-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+/* Círculo giratorio estilo Windows 7 */
+.win7-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.22);
+  border-top-color: #ffffff;
+  border-right-color: rgba(168, 228, 255, 0.85);
+  box-shadow: 0 0 8px rgba(120, 210, 255, 0.65);
+  animation: win7Spin 0.85s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes win7Spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.boot-status-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.boot-disclaimer {
+  max-width: 300px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.boot-footer {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.boot-footer-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+/* ==========================================
+   MASCOTA DE ESCRITORIO INTERACTIVA
+   ========================================== */
+.desktop-pet {
+  position: fixed;
+  left: 40px;
+  bottom: 36px;
+  width: 132px;
+  height: 132px;
+  z-index: 9500;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  will-change: transform;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  appearance: none;
+}
+
+.desktop-pet:focus,
+.desktop-pet:focus-visible {
+  outline: none;
+}
+
+.pet-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  background: transparent;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.pet-shadow {
+  position: fixed;
+  bottom: 34px;
+  left: 56px;
+  width: 76px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0) 76%);
+  z-index: 9499;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* ==========================================
+   ESCRITORIO CON ÍCONOS Y VENTANAS FLOTANTES
+   ========================================== */
+.desktop {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: calc(100vh - 44px);
+  padding: 16px;
+}
+
+/* Columna vertical de íconos del escritorio */
+.desktop-icons {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 96px;
+}
+
+/* Botones de app sin cuadro ni borde al seleccionar */
+.desktop-icon,
+.desktop-icon:hover,
+.desktop-icon:focus,
+.desktop-icon:focus-visible,
+.desktop-icon:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  padding: 5px 4px;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 92px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.icon-emoji {
+  font-size: 30px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.profile-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.app-icon-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.desktop-icons .profile-logo,
+.desktop-icons .music-logo,
+.desktop-icons .app-icon-logo {
+  width: 34px;
+  height: 34px;
+}
+
+.music-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-title .music-logo,
+.app-title .profile-logo,
+.app-title .app-icon-logo {
+  width: 20px;
+  height: 20px;
+}
+
+.music-app-button,
+.profile-app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.music-app-button .music-logo,
+.profile-app-button .profile-logo {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-label {
+  font-size: 12px;
+  text-align: center;
+  word-break: break-word;
+  pointer-events: none;
+}
+
+/* Evita recuadros de enfoque en íconos de barra */
+.task-pin:focus,
+.task-pin:focus-visible,
+.tray-btn:focus,
+.tray-btn:focus-visible,
+.start-orb:focus,
+.start-orb:focus-visible {
+  outline: none !important;
+  box-shadow: none;
+}
+
+/* Ventanas movibles + animaciones */
+.draggable-window {
+  position: absolute;
+  width: calc(100% - 32px);
+  z-index: 10;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.draggable-window.closing {
+  opacity: 0;
+  transform: scale(0.92) translateY(10px);
+  pointer-events: none;
+}
+
+.window-body {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.window-body.minimized-anim {
+  opacity: 0;
+  transform: scaleY(0.92);
+  transform-origin: top center;
+}
+
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.title-bar-controls button {
+  position: relative;
+  z-index: 5;
+  cursor: pointer;
+}
+
+.button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Perfil */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.profile-bio {
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  object-fit: cover;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.links-grid a {
+  text-decoration: none;
+}
+
+.links-grid button {
+  width: 100%;
+}
+
+/* Reproductor */
+.track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.track-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.track-titles strong {
+  font-size: 13px;
+  color: #0d2b52;
+}
+
+.track-artist {
+  font-size: 11px;
+  color: #3b4b5e;
+}
+
+#track-counter {
+  font-size: 11px;
+  color: #444;
+  white-space: nowrap;
+}
+
+.track-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin: 6px 0;
+  color: #222;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+#track-time {
+  font-size: 11px;
+  color: #222;
+  white-space: nowrap;
+}
+
+.player-slider {
+  flex: 1;
+  min-width: 0;
+  accent-color: #1e78d8;
+  cursor: pointer;
+}
+
+.player-controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.player-controls button {
+  padding: 4px 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.volume-label {
+  font-size: 11px;
+  color: #222;
+  white-space: nowrap;
+}
+
+#volume-percent {
+  font-size: 11px;
+  color: #222;
+  min-width: 34px;
+  text-align: right;
+}
+
+/* App Galería */
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.gallery-label {
+  margin-right: auto;
+  color: #222;
+  font-size: 12px;
+}
+
+.gallery-stage {
+  min-height: 150px;
+  max-height: 210px;
+  background: #101824;
+  border: 1px solid #6b7b8c;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.gallery-stage img {
+  max-width: 100%;
+  max-height: 196px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.empty-msg {
+  color: #666;
+  font-size: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+.gallery-stage .empty-msg {
+  color: #cbd5e1;
+}
+
+.gallery-caption-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #222;
+  margin-top: 6px;
+  gap: 8px;
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.gallery-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gallery-thumb.active-thumb {
+  border-color: #1e78d8;
+}
+
+/* App Blog */
+.blog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.blog-form input,
+.blog-form textarea {
+  width: 100%;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 12px;
+  padding: 6px 8px;
+  border: 1px solid #7a8b9c;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #111;
+}
+
+.blog-form textarea {
+  resize: vertical;
+}
+
+.blog-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-top: 4px;
+}
+
+.blog-local-notice {
+  margin: 0;
+  color: #555;
+  font-size: 11px;
+}
+
+.blog-post {
+  background: #ffffff;
+  border: 1px solid #c3d1e0;
+  border-radius: 3px;
+  padding: 8px 10px;
+}
+
+.blog-post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.blog-post-title {
+  margin: 0;
+  font-size: 13px;
+  color: #0d2b52;
+}
+
+.blog-post-date {
+  font-size: 10px;
+  color: #666;
+}
+
+.blog-post-body {
+  margin: 0;
+  font-size: 12px;
+  color: #222;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.blog-post-actions {
+  margin-top: 8px;
+}
+
+.blog-like-btn[aria-pressed="true"] {
+  color: #a7193f;
+}
+
+.blog-comments {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #d5deea;
+}
+
+.blog-comments h5 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #0d2b52;
+}
+
+.blog-comment-list {
+  margin: 4px 0;
+  padding-left: 20px;
+  color: #222;
+  font-size: 12px;
+}
+
+.blog-comment-list li {
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.blog-no-comments {
+  margin: 4px 0;
+  color: #666;
+  font-size: 11px;
+}
+
+.blog-comment-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.blog-comment-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #7a8b9c;
+  border-radius: 2px;
+  font: 12px "Segoe UI", Tahoma, sans-serif;
+  color: #111;
+  resize: vertical;
+}
+
+.blog-comment-form button {
+  align-self: flex-end;
+}
+
+.delete-post-btn {
+  margin-top: 6px;
+  font-size: 11px;
+  padding: 2px 7px;
+}
+
+/* Barra de tareas inferior estilo Windows 7 Aero */
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+  background: linear-gradient(
+    to bottom,
+    rgba(95, 145, 198, 0.62) 0%,
+    rgba(28, 52, 82, 0.86) 46%,
+    rgba(12, 24, 42, 0.94) 52%,
+    rgba(24, 46, 76, 0.92) 100%
+  );
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 -2px 8px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 11px;
+  z-index: 9999;
+  user-select: none;
+}
+
+.taskbar-left,
+.taskbar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+/* Botón circular brillante de Inicio */
+.start-orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: radial-gradient(
+    circle at 50% 25%,
+    #9ce8ff 0%,
+    #2488d8 48%,
+    #0c335e 88%,
+    #52b6ff 100%
+  );
+  box-shadow:
+    0 0 8px rgba(72, 188, 255, 0.7),
+    inset 0 2px 3px rgba(255, 255, 255, 0.75),
+    inset 0 -3px 5px rgba(0, 20, 50, 0.75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 4px;
+  overflow: hidden;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.start-orb:hover {
+  filter: brightness(1.12);
+  box-shadow:
+    0 0 12px rgba(110, 210, 255, 0.95),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85);
+}
+
+.start-orb:active {
+  transform: scale(0.95);
+}
+
+.win-orb-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Íconos anclados / ventanas en la barra */
+.task-pin {
+  height: 34px;
+  min-width: 36px;
+  padding: 0 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.task-pin span {
+  pointer-events: none;
+}
+
+.task-pin .music-logo {
+  width: 24px;
+  height: 24px;
+}
+
+.task-pin .profile-logo {
+  width: 24px;
+  height: 24px;
+}
+
+.task-pin .app-icon-logo {
+  width: 24px;
+  height: 24px;
+}
+
+.task-pin:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: linear-gradient(
+    to bottom,
+    rgba(165, 225, 255, 0.42) 0%,
+    rgba(70, 145, 215, 0.25) 55%,
+    rgba(25, 75, 130, 0.35) 100%
+  );
+}
+
+/* Bandeja derecha y reloj */
+.taskbar-right {
+  gap: 7px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.tray-arrow,
+.tray-signal {
+  font-size: 11px;
+  opacity: 0.92;
+}
+
+.tray-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  padding: 2px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.lang-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.clock-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  font-size: 11px;
+  padding: 0 2px;
+}
+
+/* ==========================================
+   ADAPTACIÓN COMPLETA PARA CELULAR
+   ========================================== */
+@media (max-width: 540px) {
+  body {
+    padding-bottom: 50px;
+    background-attachment: fixed;
+    background-position: 90% center;
+  }
+
+  .boot-avatar-frame {
+    width: 78px;
+    height: 78px;
+  }
+
+  .boot-user-title {
+    font-size: 21px;
+  }
+
+  .win7-spinner {
+    width: 20px;
+    height: 20px;
+  }
+
+  .boot-status-text {
+    font-size: 12px;
+  }
+
+  .boot-disclaimer {
+    max-width: 280px;
+    font-size: 11px;
+  }
+
+  .boot-footer {
+    bottom: 14px;
+    font-size: 12px;
+  }
+
+  .desktop-pet {
+    width: 104px;
+    height: 104px;
+    bottom: 40px;
+  }
+
+  .pet-shadow {
+    bottom: 38px;
+    width: 60px;
+    height: 10px;
+  }
+
+  .desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+    min-height: auto;
+  }
+
+  .desktop-icons {
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+    gap: 6px;
+  }
+
+  .desktop-icon,
+  .desktop-icon:hover,
+  .desktop-icon:focus,
+  .desktop-icon:focus-visible,
+  .desktop-icon:active {
+    width: 74px;
+    padding: 4px 2px;
+  }
+
+  .draggable-window {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .drag-handle {
+    cursor: default;
+  }
+
+  .player-controls {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .taskbar {
+    height: 42px;
+    padding: 0 5px;
+    gap: 4px;
+  }
+
+  .taskbar-right {
+    gap: 4px;
+    padding-left: 5px;
+  }
+
+  .tray-arrow,
+  .tray-signal {
+    display: none;
+  }
+
+  .clock-box {
+    font-size: 10px;
+  }
+
+  .start-orb {
+    width: 30px;
+    height: 30px;
+    margin-right: 2px;
+  }
+
+  .win-orb-img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .task-pin {
+    min-width: 28px;
+    height: 30px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+}

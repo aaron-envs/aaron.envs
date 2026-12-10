@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Mi Escritorio — Windows 7</title>
+  <link rel="stylesheet" href="https://unpkg.com/7.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Pantalla de carga estilo Windows 7 al abrir el sitio -->
+  <div class="boot-screen" id="boot-screen" aria-live="polite">
+    <div class="boot-card">
+      <div class="boot-avatar-frame">
+        <img
+          src="0ce893a441d9313adbc66f58c459bdd6.jpg"
+          alt="Avatar de usuario"
+          class="boot-avatar-img"
+        />
+      </div>
+
+      <div class="boot-user-title">Welcome</div>
+
+      <div class="boot-spinner-row">
+        <span class="win7-spinner" aria-hidden="true"></span>
+        <span class="boot-status-text" id="boot-status-text">Iniciando escritorio...</span>
+      </div>
+
+      <p class="boot-disclaimer">
+        Este sitio web no es con fines de lucro, música y recursos visuales corresponden a los autores.
+      </p>
+    </div>
+
+    <div class="boot-footer">
+      <img
+        src="dafe9878d61f410ad5f246815b5b5f15-Photoroom.png"
+        alt="Windows"
+        class="boot-footer-logo"
+      />
+      <span>Windows 7 <strong>Ultimate</strong></span>
+    </div>
+  </div>
+
+  <main class="desktop" id="desktop">
+
+    <!-- Columna de íconos del escritorio -->
+    <section class="desktop-icons" aria-label="Aplicaciones del escritorio">
+      <button class="desktop-icon" type="button" data-open="profile-window">
+        <img class="profile-logo" src="f9269c35969865e20f2c8cfb8dd8fb4a-Photoroom.png" alt="" />
+        <span class="icon-label">Perfil</span>
+      </button>
+
+      <button class="desktop-icon" type="button" data-open="player-window">
+        <img class="music-logo" src="45f00188843d20db5a3907838d8c9ff5-Photoroom.png" alt="" />
+        <span class="icon-label">Music</span>
+      </button>
+
+      <button class="desktop-icon" type="button" data-open="gallery-window">
+        <img class="app-icon-logo" src="aab04a5e5fcb6259c708ff2c2259c9a4-Photoroom.png" alt="" />
+        <span class="icon-label">Galería</span>
+      </button>
+
+      <button class="desktop-icon" type="button" data-open="blog-window">
+        <img class="app-icon-logo" src="91183edc9ee213ba891cd9bdae34e6e2-Photoroom.png" alt="" />
+        <span class="icon-label">Blog</span>
+      </button>
+
+      <button class="desktop-icon" type="button" data-open="device-window">
+        <img class="app-icon-logo" src="94799351f5e597fe8eedfbe37715a004-Photoroom.png" alt="" />
+        <span class="icon-label">Pantalla</span>
+      </button>
+    </section>
+
+    <!-- Ventana 1: Dispositivo detectado / Pantalla completa -->
+    <div class="window glass active draggable-window" id="device-window" style="top: 20px; left: 120px; max-width: 350px;">
+      <div class="title-bar drag-handle">
+        <div class="title-bar-text app-title">
+          <img class="app-icon-logo" src="94799351f5e597fe8eedfbe37715a004-Photoroom.png" alt="" />
+          Pantalla
+        </div>
+        <div class="title-bar-controls">
+          <button type="button" aria-label="Minimize" data-minimize="device-window"></button>
+          <button type="button" aria-label="Close" data-close="device-window"></button>
+        </div>
+      </div>
+      <div class="window-body has-space" id="device-body">
+        <p id="device-msg">
+          Se ha detectado una computadora. Puedes mover las ventanas desde su barra superior o activar pantalla completa.
+        </p>
+        <div class="button-row">
+          <button type="button" id="btn-fullscreen">⛶ Pantalla completa</button>
+          <button type="button" data-close="device-window">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ventana 2: Perfil principal -->
+    <div class="window glass active draggable-window" id="profile-window" style="top: 175px; left: 140px; max-width: 400px;">
+      <div class="title-bar drag-handle">
+        <div class="title-bar-text app-title">
+          <img class="profile-logo" src="f9269c35969865e20f2c8cfb8dd8fb4a-Photoroom.png" alt="" />
+          Perfil — Inicio
+        </div>
+        <div class="title-bar-controls">
+          <button type="button" aria-label="Minimize" data-minimize="profile-window"></button>
+          <button type="button" aria-label="Close" data-close="profile-window"></button>
+        </div>
+      </div>
+      <div class="window-body has-space" id="profile-body">
+        <div class="profile-header">
+          <img src="DSC02217.JPG" alt="Foto de Aarón" class="avatar" />
+          <div>
+            <h3 style="margin: 0;">Bienvenido soy Aarón</h3>
+            <p class="profile-bio">Holaaa bienvenide a mi sitio web :3 donde estare subiendo mi proxima musica adelantos, fotos, pensamientos, etc etc... Mientras tanto disfruta todo lo que prepare solo y para ti :D</p>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Enlaces</legend>
+          <div class="links-grid">
+            <a href="https://www.instagram.com/aaron.envs?fqnt=MWhtNTk5eHBhOTNpcQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><button type="button">Instagram</button></a>
+            <a href="https://music.apple.com/profile/aaronenvs" target="_blank" rel="noopener"><button type="button">Apple Music</button></a>
+            <a href="https://www.tiktok.com/@trickzstar13?_r=1&_t=ZS-9C6HpgSivif" target="_blank" rel="noopener"><button type="button">TikTok</button></a>
+            <a href="https://x.com/aaronenvs?s=11" target="_blank" rel="noopener"><button type="button">Twitter/X</button></a>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Ventana 3: Reproductor de Música (RAN KAN KAN) -->
+    <div class="window glass active draggable-window" id="player-window" style="top: 410px; left: 160px; max-width: 420px; display: none;">
+      <div class="title-bar drag-handle">
+        <div class="title-bar-text app-title">
+          <img class="music-logo" src="45f00188843d20db5a3907838d8c9ff5-Photoroom.png" alt="" />
+          Music
+        </div>
+        <div class="title-bar-controls">
+          <button type="button" aria-label="Minimize" data-minimize="player-window"></button>
+          <button type="button" aria-label="Close" data-close="player-window"></button>
+        </div>
+      </div>
+      <div class="window-body has-space" id="player-body">
+
+        <audio id="audio-player" preload="metadata"></audio>
+
+        <div class="track-header">
+          <div class="track-titles">
+            <strong id="track-title">RAN KAN KAN</strong>
+            <span class="track-artist" id="track-artist">Sayuri y Sopholov, Fuentes Prod.</span>
+          </div>
+          <span id="track-counter">Pista 1 de 2</span>
+        </div>
+
+        <!-- Barra de progresión y tiempo -->
+        <div class="progress-row">
+          <input
+            type="range"
+            id="progress-bar"
+            class="player-slider"
+            min="0"
+            max="100"
+            step="0.1"
+            value="0"
+            aria-label="Progresión de la canción"
+          />
+          <span id="track-time">0:00 / 0:00</span>
+        </div>
+
+        <div class="track-info" style="margin-top: 4px;">
+          <span id="player-status">Listo</span>
+        </div>
+
+        <!-- Controles de reproducción -->
+        <div class="player-controls" style="margin-top: 8px;">
+          <button type="button" id="btn-prev" title="Anterior">⏮ Anterior</button>
+          <button type="button" id="btn-play" title="Play">▶ Play</button>
+          <button type="button" id="btn-pause" title="Pausa">⏸ Pausa</button>
+          <button type="button" id="btn-next" title="Siguiente">⏭ Siguiente</button>
+        </div>
+
+        <!-- Barra de volumen -->
+        <div class="volume-row">
+          <label for="volume-bar" class="volume-label">🔊 Volumen</label>
+          <input
+            type="range"
+            id="volume-bar"
+            class="player-slider"
+            min="0"
+            max="100"
+            step="1"
+            value="80"
+            aria-label="Volumen"
+          />
+          <span id="volume-percent">80%</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Ventana 4: Galería de Fotos -->
+    <div class="window glass active draggable-window" id="gallery-window" style="top: 30px; left: 560px; max-width: 410px; display: none;">
+      <div class="title-bar drag-handle">
+        <div class="title-bar-text app-title">
+          <img class="app-icon-logo" src="aab04a5e5fcb6259c708ff2c2259c9a4-Photoroom.png" alt="" />
+          Galería
+        </div>
+        <div class="title-bar-controls">
+          <button type="button" aria-label="Minimize" data-minimize="gallery-window"></button>
+          <button type="button" aria-label="Close" data-close="gallery-window"></button>
+        </div>
+      </div>
+      <div class="window-body has-space" id="gallery-body">
+        <div class="gallery-controls">
+          <span class="gallery-label">Fotos personales</span>
+          <button type="button" id="btn-prev-photo">◀</button>
+          <button type="button" id="btn-next-photo">▶</button>
+        </div>
+
+        <div class="gallery-stage" id="gallery-stage">
+          <p class="empty-msg">No hay fotos en la galería.</p>
+        </div>
+
+        <div class="gallery-caption-row">
+          <span id="gallery-caption">Sin fotos</span>
+          <span id="gallery-counter">0 / 0</span>
+        </div>
+
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+    </div>
+
+    <!-- Ventana 5: App Blog -->
+    <div class="window glass active draggable-window" id="blog-window" style="top: 315px; left: 580px; max-width: 420px; display: none;">
+      <div class="title-bar drag-handle">
+        <div class="title-bar-text app-title">
+          <img class="app-icon-logo" src="91183edc9ee213ba891cd9bdae34e6e2-Photoroom.png" alt="" />
+          Blog
+        </div>
+        <div class="title-bar-controls">
+          <button type="button" aria-label="Minimize" data-minimize="blog-window"></button>
+          <button type="button" aria-label="Close" data-close="blog-window"></button>
+        </div>
+      </div>
+      <div class="window-body has-space" id="blog-body">
+        <p class="blog-local-notice">Los comentarios y likes se guardan solo en este navegador.</p>
+        <fieldset style="margin-top: 10px;">
+          <legend>Publicaciones</legend>
+          <div id="blog-posts" class="blog-posts">
+            <p class="empty-msg">Todavía no has escrito ninguna entrada.</p>
+          </div>
+        </fieldset>
+
+        <form id="blog-form" class="blog-form" style="margin-top: 10px;">
+          <input
+            type="text"
+            id="blog-title"
+            placeholder="Título de tu entrada..."
+            required
+          />
+          <textarea
+            id="blog-content"
+            rows="3"
+            placeholder="Escribe aquí lo que quieras publicar en tu blog..."
+            required
+          ></textarea>
+          <div class="button-row" style="margin-top: 4px;">
+            <button type="submit">Publicar entrada</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Mascota de escritorio interactiva -->
+  <div class="pet-shadow" id="pet-shadow"></div>
+  <div class="desktop-pet" id="desktop-pet" role="button" tabindex="0" aria-label="Mascota del escritorio (toca para hacerla saltar)">
+    <img
+      src="mascota-ran-kan-kan.png"
+      alt="Mascota"
+      class="pet-sprite"
+      id="pet-sprite"
+      draggable="false"
+    />
+  </div>
+
+  <!-- Barra de tareas inferior estilo Windows 7 Aero -->
+  <footer class="taskbar">
+    <div class="taskbar-left">
+      <button class="start-orb" type="button" id="btn-start" title="Inicio (Mostrar todas las ventanas)">
+        <img
+          class="win-orb-img"
+          src="dafe9878d61f410ad5f246815b5b5f15-Photoroom.png"
+          alt="Logo de Windows"
+        />
+      </button>
+
+      <button class="task-pin" type="button" data-open="profile-window" title="Perfil">
+        <img class="profile-logo" src="f9269c35969865e20f2c8cfb8dd8fb4a-Photoroom.png" alt="" />
+      </button>
+
+      <button class="task-pin" type="button" data-open="player-window" title="Music">
+        <img class="music-logo" src="45f00188843d20db5a3907838d8c9ff5-Photoroom.png" alt="" />
+      </button>
+
+      <button class="task-pin" type="button" data-open="gallery-window" title="Galería">
+        <img class="app-icon-logo" src="aab04a5e5fcb6259c708ff2c2259c9a4-Photoroom.png" alt="" />
+      </button>
+
+      <button class="task-pin" type="button" data-open="blog-window" title="Blog">
+        <img class="app-icon-logo" src="91183edc9ee213ba891cd9bdae34e6e2-Photoroom.png" alt="" />
+      </button>
+    </div>
+
+    <div class="taskbar-right">
+      <span class="tray-arrow" title="Mostrar íconos ocultos">▲</span>
+      <button class="tray-btn" type="button" id="sound-toggle" title="Silenciar / Activar sonido">🔊</button>
+      <span class="tray-signal" title="Conexión">📶</span>
+      <span class="lang-badge">ESP</span>
+      <div class="clock-box">
+        <span id="live-clock">06:22 PM</span>
+        <span id="live-date">9/12/2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
